@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0F6E56">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PASDĐ Bá Xuyên">
+<meta name="description" content="WebGIS phương án sử dụng đất có nguồn gốc nông, lâm trường bàn giao về địa phương quản lý trên địa bàn phường Bá Xuyên, tỉnh Thái Nguyên">
+<title>Phương án sử dụng đất — phường Bá Xuyên</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app" id="app-root" data-view="pa">
+  <header class="topbar">
+    <div class="logo">BX</div>
+    <div class="title-wrap">
+      <div class="title">Phương án sử dụng đất nguồn gốc nông, lâm trường</div>
+      <div class="subtitle">UBND phường Bá Xuyên • QĐ 671/QĐ-UBND, QĐ 43/QĐ-UBND</div>
+    </div>
+    <div class="spacer"></div>
+    <button class="nav-btn active" data-view="map"><span class="nav-icon">🗺️</span><span class="nav-text">Bản đồ</span></button>
+    <button class="nav-btn" data-view="table"><span class="nav-icon">🔍</span><span class="nav-text">Tra cứu</span></button>
+    <button class="nav-btn" data-view="dashboard"><span class="nav-icon">📊</span><span class="nav-text">Thống kê</span></button>
+    <button class="nav-btn" data-view="report"><span class="nav-icon">💬</span><span class="nav-text">Ý kiến</span></button>
+    <button class="nav-btn" data-view="help"><span class="nav-icon">📘</span><span class="nav-text">Hướng dẫn</span></button>
+    <button class="nav-btn" data-view="slides"><span class="nav-icon">🎞️</span><span class="nav-text">Trình bày</span></button>
+    <button class="nav-btn" data-view="contact"><span class="nav-icon">📞</span><span class="nav-text">Liên hệ</span></button>
+  </header>
+
+  <main class="main">
+    <aside class="sidebar" id="sidebar">
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="Tờ/thửa (VD 2/45), tên, tổ dân phố...">
+      </div>
+
+      <div class="filter-group">
+        <div class="section-title">Chế độ xem</div>
+        <div class="view-switch">
+          <button data-view="ht">🌿 Hiện trạng</button>
+          <button class="active" data-view="pa">📐 Phương án</button>
+        </div>
+        <div class="section-title" style="margin-top:8px">Tô màu theo</div>
+        <div class="color-mode"></div>
+      </div>
+
+      <div class="filter-group">
+        <div class="section-title">Thống kê theo bộ lọc <button class="link-btn" id="btn-reset" title="Bỏ toàn bộ bộ lọc">↺ Bỏ lọc</button></div>
+        <div id="quick-stats" class="quick-stats"></div>
+      </div>
+
+      <div class="filter-group">
+        <div class="section-title">Lớp dữ liệu</div>
+        <label class="filter-row">
+          <input type="checkbox" id="layer-dc" checked>
+          <span class="swatch" style="background:#fff;border:1px solid #333"></span>
+          <span>Thửa trên BĐĐC chính quy</span>
+          <span class="count" id="count-dc">—</span>
+        </label>
+        <label class="filter-row">
+          <input type="checkbox" id="layer-ln" checked>
+          <span class="swatch" style="background:rgba(255,23,68,.15);border:2.5px solid #FF1744"></span>
+          <span>Thửa không có trên BĐĐC <small>(chưa có ranh)</small></span>
+          <span class="count" id="count-ln">—</span>
+        </label>
+      </div>
+
+      <div class="filter-group">
+        <div class="section-title">Hướng xử lý của phương án <a href="#" class="link-btn" data-all="pa">tất cả/bỏ</a></div>
+        <div id="filter-pa"></div>
+      </div>
+
+      <div class="filter-group">
+        <div class="section-title">Khu vực (quyết định thu hồi)</div>
+        <div id="filter-xa"></div>
+        <select id="filter-thon" class="filter-select"></select>
+      </div>
+
+      <div class="filter-group">
+        <div class="section-title">Tình trạng quản lý, sử dụng của Công ty</div>
+        <div id="filter-qlsd"></div>
+      </div>
+
+      <div class="filter-group">
+        <div class="section-title">Chủ thể đang quản lý, sử dụng</div>
+        <div id="filter-chu"></div>
+      </div>
+
+      <div class="filter-group">
+        <div class="section-title">Loại đất hiện trạng <a href="#" class="link-btn" data-all="loai">tất cả/bỏ</a></div>
+        <div id="filter-loai"></div>
+      </div>
+
+      <div class="filter-group">
+        <div class="section-title">Kiểm tra</div>
+        <label class="filter-row">
+          <input type="checkbox" id="only-b12">
+          <span class="swatch" style="background:transparent;border:1.5px dashed #FF6D00"></span>
+          <span>Chỉ thửa sai khác lớn QĐ – BĐĐC</span>
+          <span class="count" id="count-b12">—</span>
+        </label>
+        <label class="filter-row">
+          <input type="checkbox" id="only-qhc">
+          <span class="swatch" style="background:#fff;border:0.5px solid #999"></span>
+          <span>Chỉ thửa có diện tích đã cấp GCN</span>
+          <span class="count" id="count-qhc">—</span>
+        </label>
+        <label class="filter-row">
+          <input type="checkbox" id="only-dc">
+          <span class="swatch" style="background:#FF7043;border:0.5px solid #BF360C"></span>
+          <span>Chỉ thửa điều chỉnh theo ý kiến phường</span>
+          <span class="count" id="count-dc-xa">—</span>
+        </label>
+        <label class="filter-row">
+          <input type="checkbox" id="only-nhieu">
+          <span class="swatch" style="background:linear-gradient(90deg,#43A047 50%,#4FC3F7 50%);border:0.5px solid #555"></span>
+          <span>Chỉ thửa tách nhiều hướng xử lý</span>
+          <span class="count" id="count-nhieu">—</span>
+        </label>
+        <label class="filter-row">
+          <input type="checkbox" id="only-yk">
+          <span class="swatch" style="background:#fff;border:0.5px solid #999"></span>
+          <span>Chỉ thửa đã ghi ý kiến</span>
+          <span class="count" id="count-yk">—</span>
+        </label>
+      </div>
+
+      <div class="thanha-footer" title="Đơn vị xây dựng: Công ty Cổ phần Công nghệ Tài nguyên - Môi trường Hà Nội">
+        <div class="th-text">
+          <div class="th-line1">Đơn vị xây dựng</div>
+          <div class="th-line2">Công ty Cổ phần Công nghệ Tài nguyên - Môi trường Hà Nội</div>
+          <div class="th-line3">📞 035.293 7823</div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="map-area" id="view-map">
+      <div id="map"></div>
+      <button class="btn-exit-full" id="btn-exit-full" title="Thoát toàn màn hình (Esc)">✕ Thoát toàn màn hình</button>
+      <div class="map-overlay-tc">
+        <div class="view-switch big">
+          <button data-view="ht">🌿 Hiện trạng</button>
+          <button class="active" data-view="pa">📐 Phương án</button>
+        </div>
+        <div class="color-mode chips"></div>
+      </div>
+      <div class="loading" id="map-loading">Đang tải dữ liệu thửa đất...</div>
+
+      <div class="map-overlay-tr">
+        <div><strong id="visible-count">—</strong> thửa hiển thị</div>
+        <div style="color:var(--text-secondary);margin-top:2px">trên tổng <strong id="total-count">—</strong> • <span id="visible-ha">—</span> ha</div>
+      </div>
+
+      <div class="map-overlay-bl" id="map-legend"></div>
+      <div class="coord-box" id="coord-box">Di chuột trên bản đồ để xem tọa độ</div>
+    </div>
+
+    <div class="view-table hidden" id="view-table">
+      <div class="table-controls">
+        <input type="text" id="table-search" placeholder="Tên, tờ/thửa, tổ dân phố..." style="flex:1;min-width:160px">
+        <select id="table-xa"><option value="">Tất cả khu vực</option></select>
+        <select id="table-nhom"><option value="">Tất cả hướng xử lý</option></select>
+        <select id="table-lop">
+          <option value="">Tất cả thửa</option>
+          <option value="ln">Thửa không có trên BĐĐC</option>
+          <option value="b12">Thửa sai khác lớn QĐ – BĐĐC</option>
+          <option value="yk">Thửa đã ghi ý kiến</option>
+        </select>
+        <button class="btn" onclick="exportFilteredCsv()">⬇ Xuất CSV</button>
+      </div>
+      <div class="thua-table" id="thua-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-sort="xa_cu">Khu vực</th>
+              <th data-sort="tbd">Tờ</th>
+              <th data-sort="thua">Thửa</th>
+              <th data-sort="ten">Người/đơn vị đang SD</th>
+              <th data-sort="thon">Tổ dân phố</th>
+              <th data-sort="loai">Loại đất</th>
+              <th data-sort="dt_qd" class="num">DT theo QĐ (m²)</th>
+              <th data-sort="dt_bd" class="num">DT BĐĐC (m²)</th>
+              <th data-sort="pa_chinh">Phương án</th>
+              <th data-sort="danh_gia">Đối chiếu</th>
+            </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+        <div class="pagination" id="pagination"></div>
+      </div>
+    </div>
+
+    <div class="view-dashboard hidden" id="view-dashboard">
+      <h1 style="font-size:18px;font-weight:500;margin-bottom:16px">Thống kê phương án sử dụng đất</h1>
+      <div class="dashboard-grid" id="dash-cards"></div>
+
+      <div class="dashboard-section">
+        <h2>Theo quyết định thu hồi — loại đất ghi trong phụ lục (ha)</h2>
+        <table class="simple" id="table-by-qd"><thead>
+          <tr><th rowspan="2">Mã</th><th rowspan="2">Loại đất</th><th class="num" colspan="2">QĐ 671/QĐ-UBND – KV1</th><th class="num" colspan="2">QĐ 43/QĐ-UBND – KV2</th><th class="num" colspan="2">Tổng</th><th class="num" rowspan="2">Cơ cấu</th></tr>
+          <tr><th class="num">Thửa</th><th class="num">DT</th><th class="num">Thửa</th><th class="num">DT</th><th class="num">Thửa</th><th class="num">DT</th></tr>
+        </thead><tbody></tbody></table>
+        <p class="dash-note">Giữ nguyên mã loại đất ghi trong phụ lục quyết định (gồm mã cũ trước TT 08/2024: BHK, DSH…).</p>
+      </div>
+      <div class="dashboard-section">
+        <h2>Hiện trạng theo bản đồ địa chính (ha)</h2>
+        <table class="simple" id="table-by-bd"><thead>
+          <tr><th rowspan="2">Mã</th><th rowspan="2">Loại đất trên BĐĐC</th><th class="num" rowspan="2">Số thửa</th><th class="num" colspan="3">Diện tích theo BĐĐC</th><th class="num" rowspan="2">DT theo QĐ</th><th class="num" rowspan="2">Chênh lệch BĐĐC – QĐ</th></tr>
+          <tr><th class="num">KV1</th><th class="num">KV2</th><th class="num">Tổng</th></tr>
+        </thead><tbody></tbody></table>
+        <p class="dash-note">BĐĐC xã Vinh Sơn cũ chỉnh lý năm 2018, duyệt năm 2019 (tờ 1–3, 5–13, 15–24 khu vực 1; tờ 29, 30, 34–36 khu vực 2). Diện tích BĐĐC là diện tích cả thửa; một số thửa chỉ thu hồi một phần nên lớn hơn diện tích theo QĐ.</p>
+      </div>
+      <div class="dashboard-section">
+        <h2>Đối chiếu diện tích theo QĐ thu hồi với BĐĐC — tổng hợp</h2>
+        <table class="simple" id="table-cl-sum"><thead><tr><th>Kết quả đối chiếu</th><th class="num">KV1</th><th class="num">KV2</th><th class="num">Số thửa</th><th class="num">DT theo QĐ</th><th class="num">DT theo BĐĐC</th><th class="num">Chênh lệch</th><th>Nguyên nhân</th><th>Hướng xử lý</th></tr></thead><tbody></tbody></table>
+        <p class="dash-note">Đơn vị diện tích: ha. Phương án lập theo diện tích phụ lục QĐ thu hồi; BĐĐC dùng để đối chiếu, bổ sung thông tin (tờ, thửa, người sử dụng, loại đất). Hướng xử lý là đề xuất của đơn vị tư vấn.</p>
+      </div>
+      <div class="dashboard-section">
+        <h2>Chi tiết thửa chênh lệch diện tích QĐ – BĐĐC</h2>
+        <table class="simple" id="table-cl"><thead><tr><th>Thửa (tờ/thửa)</th><th>Khu vực</th><th>BĐĐC</th><th class="num">DT QĐ (m²)</th><th class="num">DT BĐĐC (m²)</th><th class="num">Chênh (m²)</th><th class="num">%</th><th>Loại QĐ / BĐĐC</th><th>Kết quả</th><th>Người SD trên BĐĐC</th></tr></thead><tbody></tbody></table>
+        <p class="dash-note">Bấm vào dòng để mở thửa trên bản đồ, xem nguyên nhân và hướng xử lý.</p>
+      </div>
+      <div class="dashboard-section">
+        <h2>Hình thức quản lý, sử dụng đất hiện nay (ha)</h2>
+        <table class="simple" id="table-htsd"><thead><tr><th>Hình thức</th><th class="num">KV1</th><th class="num">KV2</th><th class="num">Số thửa</th><th class="num">Tổng</th><th class="num">Cơ cấu</th><th>Hướng xử lý chính trong phương án</th></tr></thead><tbody></tbody></table>
+      </div>
+      <div class="dashboard-section">
+        <h2>Theo loại đất thực tế (TT 08/2024) (ha)</h2>
+        <table class="simple" id="table-by-loai"><thead><tr><th>Mã</th><th>Loại đất</th><th class="num">Số thửa</th><th class="num">DT</th><th class="num">Cơ cấu</th></tr></thead><tbody></tbody></table>
+      </div>
+      <div class="dashboard-section">
+        <h2>Theo chủ thể đang quản lý, sử dụng (ha)</h2>
+        <table class="simple" id="table-by-chu"><thead><tr><th>Chủ thể</th><th>Mã TT 08</th><th class="num">Số thửa</th><th class="num">DT</th></tr></thead><tbody></tbody></table>
+      </div>
+      <div class="dashboard-section">
+        <h2>Phương án sử dụng đất theo mẫu biểu điều chỉnh, theo khu vực (ha)</h2>
+        <table class="simple" id="table-by-nhom"><thead><tr><th>Mục</th><th>Hướng xử lý</th><th class="num">Số thửa</th><th class="num">Tổng DT</th><th class="num">KV1</th><th class="num">KV2</th><th class="num">Cơ cấu</th></tr></thead><tbody></tbody></table>
+      </div>
+      <div class="dashboard-section">
+        <h2>Theo tờ bản đồ (ha)</h2>
+        <table class="simple" id="table-by-to"><thead><tr><th>Khu vực</th><th>Tờ</th><th class="num">Số thửa</th><th class="num">DT</th></tr></thead><tbody></tbody></table>
+      </div>
+      <div class="dashboard-section">
+        <h2>Theo tổ dân phố (ha)</h2><p class="dash-note">KV1 theo tổ dân phố thường trú của người sử dụng; KV2 theo địa chỉ thửa đất.</p>
+        <table class="simple" id="table-by-thon"><thead><tr><th>Tổ dân phố</th><th>Khu vực</th><th class="num">Số thửa</th><th class="num">DT</th></tr></thead><tbody></tbody></table>
+      </div>
+      <div class="dashboard-section">
+        <h2>Thửa vi phạm pháp luật về đất đai (KV2) — tự ý xây dựng trên đất nhận khoán từ 01/7/2014</h2>
+        <table class="simple" id="table-ln"><thead><tr><th>TT</th><th>Tờ/thửa</th><th>Người sử dụng</th><th class="num">DT (m²)</th><th>Loại đất</th><th>HĐ khoán</th><th>Nội dung vi phạm</th></tr></thead><tbody></tbody></table>
+      </div>
+      <p style="margin-top:16px;font-size:12px;color:var(--text-secondary);font-style:italic">
+        <strong>Lưu ý:</strong> Diện tích lập phương án lấy theo phụ lục quyết định thu hồi; diện tích BĐĐC để đối chiếu. Một thửa có thể tách nhiều hướng xử lý; diện tích từng hướng lấy theo bóc tách trong bộ biểu, số thửa đếm theo thửa có diện tích thuộc hướng đó. Số liệu theo bộ biểu phương án bản 27/11/2026.
+      </p>
+    </div>
+
+    <div class="view-report hidden" id="view-report">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+        <h1 style="font-size:18px;font-weight:500;margin:0">💬 Tổng hợp ý kiến khi công khai phương án</h1>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <label class="btn" style="margin:0">⬆ Nhập JSON<input type="file" accept=".json,application/json" style="display:none" onchange="importReportJson(this)"></label>
+          <button class="btn" onclick="exportReportJson()">⬇ Xuất JSON</button>
+          <button class="btn" onclick="exportAllExcel()">📑 Danh sách 689 thửa (.xlsx)</button>
+          <button class="btn btn-primary" onclick="exportReportExcel()">📊 Biểu ý kiến (.xlsx)</button>
+        </div>
+      </div>
+      <div id="report-summary" style="background:var(--bg-panel);border:0.5px solid var(--border);border-radius:8px;padding:14px;margin-bottom:14px;font-size:13px;line-height:1.7"></div>
+      <div class="thua-table" style="background:var(--bg-panel);border:0.5px solid var(--border);border-radius:8px;overflow:auto;max-height:calc(100vh - 260px)">
+        <table>
+          <thead>
+            <tr>
+              <th>Khu vực</th><th>Tờ</th><th>Thửa</th><th>Người SD</th><th>Phương án</th>
+              <th>Ý kiến</th><th>Nội dung</th><th>Đề xuất PA</th><th>Ranh thửa</th>
+              <th>Người ghi</th><th>Ngày</th><th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="report-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="view-slides hidden" id="view-slides">
+      <div class="sl-stage" id="sl-stage"><div class="sl-deck" id="sl-deck"></div></div>
+      <div class="sl-toolbar">
+        <button id="sl-prev" title="Trang trước (←)">◀</button>
+        <select id="sl-jump" title="Chọn trang"></select>
+        <span id="sl-count" class="sl-count"></span>
+        <button id="sl-next" title="Trang sau (→)">▶</button>
+        <span class="sl-sp"></span>
+        <button id="sl-full" title="Toàn màn hình (F)">⛶ Toàn màn hình</button>
+        <button id="sl-print" title="In hoặc lưu PDF toàn bộ slide">🖨 In / PDF</button>
+      </div>
+    </div>
+
+    <div class="view-help hidden" id="view-help">
+      <h1 style="font-size:18px;font-weight:500;margin-bottom:16px">Hướng dẫn sử dụng</h1>
+
+      <div class="help-section">
+        <h2>1. Phạm vi</h2>
+        <p>Hệ thống thể hiện <strong>689 thửa đất (181,36 ha)</strong> có nguồn gốc nông, lâm trường đã được UBND tỉnh thu hồi, bàn giao về địa phương quản lý, thuộc xã Vinh Sơn cũ (sau là phường Châu Sơn), nay thuộc <strong>phường Bá Xuyên</strong>, tỉnh Thái Nguyên:</p>
+        <ul>
+          <li><strong>Khu vực 1</strong> — Quyết định số 671/QĐ-UBND ngày 02/4/2024: Công ty Lâm nghiệp Thái Nguyên (đất Lâm trường Phúc Tân) — 496 thửa, 149,80 ha;</li>
+          <li><strong>Khu vực 2</strong> — Quyết định số 43/QĐ-UBND ngày 12/01/2022: Công ty TNHH May Bắc Sơn (đất Nông trường Bắc Sơn) — 193 thửa, 31,57 ha.</li>
+        </ul>
+        <p>Không thuộc phạm vi: diện tích Công ty Lâm nghiệp Thái Nguyên giữ lại theo Biên bản ngày 25/12/2020 và 19 thửa của Biểu năm 2020 không đưa vào QĐ 671.</p>
+      </div>
+
+      <div class="help-section">
+        <h2>2. Dữ liệu bản đồ</h2>
+        <ul>
+          <li><strong>Thửa trên bản đồ địa chính:</strong> ranh thửa lấy từ BĐĐC xã Vinh Sơn cũ (chỉnh lý 2018, duyệt 2019), khớp tờ/thửa với phụ lục quyết định thu hồi.</li>
+          <li><strong>Thửa chưa có ranh trên bản đồ:</strong> các thửa Khu vực 2 (tờ 29, 30, 34, 35, 36) đang bổ sung ranh thửa; vẫn tra cứu, thống kê đầy đủ ở tab <em>Tra cứu</em>, <em>Thống kê</em>.</li>
+          <li><strong style="color:#D50000">Thửa không có trên BĐĐC (2 thửa):</strong> tờ 3 thửa 55, 64 có trong phụ lục QĐ nhưng không có số liệu trên BĐĐC; cập nhật sau khi trích đo.</li>
+        </ul>
+      </div>
+
+      <div class="help-section">
+        <h2>3. Các hướng xử lý của phương án (theo mẫu biểu điều chỉnh)</h2>
+        <ul id="help-nhom"></ul>
+      </div>
+
+      <div class="help-section">
+        <h2>4. Sử dụng hệ thống</h2>
+        <ul>
+          <li><strong>Hiện trạng / Phương án:</strong> bấm nút <em>🌿 Hiện trạng</em> hoặc <em>📐 Phương án</em> ở đầu bản đồ để đổi cách tô màu. Hiện trạng lấy <strong>theo quyết định thu hồi</strong> (diện tích, loại đất, tờ/thửa theo phụ lục QĐ), đối chiếu và bổ sung thông tin từ bản đồ địa chính: <em>Chênh lệch QĐ – BĐĐC</em> tô màu thửa khớp, lệch trong ngưỡng, BĐĐC lớn hơn/nhỏ hơn và thửa không có trên BĐĐC (nhãn ghi số m² chênh lệch); <em>Hình thức sử dụng</em> phân biệt hộ đã được cấp GCN, hộ tự sử dụng không có HĐ giao khoán, hộ nhận khoán của Nông trường/Công ty CP chè Bắc Sơn, hộ xây dựng trái phép trên đất nhận khoán, đất do UBND, tổ chức, cộng đồng đứng tên. Bấm vào thửa để xem chênh lệch, nguyên nhân và hướng xử lý. Phương án tô theo hướng xử lý chính (hướng có diện tích lớn nhất) hoặc theo các thửa phường đề nghị điều chỉnh. Khung <em>Thống kê theo bộ lọc</em> tự tính lại diện tích theo các lựa chọn đang lọc.</li>
+          <li><strong>Toàn màn hình:</strong> bấm nút <em>⛶</em> dưới nút phóng to/thu nhỏ để phóng bản đồ kín màn hình; bấm <em>✕ Thoát toàn màn hình</em> hoặc phím Esc để trở lại.</li>
+          <li><strong>Trình bày:</strong> bộ slide báo cáo UBND phường (quá trình thực hiện, căn cứ pháp lý, thông tin thửa đất, quy hoạch, cơ sở lập và kết quả phương án). Chuyển trang bằng phím ← →, phím F để toàn màn hình; nút <em>🗺</em> trên slide mở bản đồ đúng nội dung đang trình bày; nút <em>In / PDF</em> lưu toàn bộ slide thành file PDF (chọn "Lưu dưới dạng PDF" khi in).</li>
+          <li><strong>Bản đồ:</strong> click vào thửa để xem thông tin theo QĐ thu hồi, BĐĐC, hiện trạng, quy hoạch và phương án. Khung chi tiết so sánh <em>Hiện trạng ➜ Phương án</em> của thửa, gồm diện tích từng hướng xử lý nếu thửa được tách. Phóng to từ mức 17 hiện nhãn: chế độ Hiện trạng ghi <em>loại đất - tờ/thửa</em>, chế độ Phương án ghi <em>tờ/thửa • ký hiệu hướng xử lý</em> (CN: công nhận QSDĐ; GCN: xem xét cấp GCN; GĐ: giao đất cá nhân thiếu đất; MĐ: đã thu hồi dự án Mỏ đất Hương Sơn; NT: Nghĩa trang Hương Sơn; SHCĐ: đất sinh hoạt cộng đồng; UBP: giao UBND phường; VP: xử lý vi phạm).</li>
+          <li><strong>Tìm kiếm:</strong> gõ <code>tờ/thửa</code> (VD <code>2/45</code>), tên người sử dụng hoặc tên tổ dân phố; Enter để nhảy tới thửa.</li>
+          <li><strong>Ghi ý kiến:</strong> khi công khai phương án, mở thửa → <em>Ghi ý kiến</em> để ghi nhận ý kiến người sử dụng, đề xuất điều chỉnh phương án, xác nhận ranh thửa. Dữ liệu lưu trong trình duyệt; xuất JSON/Excel ở tab <em>Ý kiến</em> để tổng hợp.</li>
+        </ul>
+      </div>
+
+      <div class="help-section">
+        <h2>5. Hệ tọa độ</h2>
+        <p>Dữ liệu gốc hệ VN-2000, kinh tuyến trục 106°30', múi chiếu 3° (tỉnh Thái Nguyên); đã chuyển sang WGS-84 để hiển thị trên nền ảnh vệ tinh. Ô góc dưới phải bản đồ hiển thị tọa độ WGS-84 và VN-2000 tại vị trí con trỏ.</p>
+      </div>
+
+      <div class="help-section">
+        <h2>6. Căn cứ pháp lý</h2>
+        <ul>
+          <li>Luật Đất đai năm 2024 (sửa đổi bởi Luật 43/2024/QH15) — Điều 137, 138, 139, 176, 181; Luật Lâm nghiệp năm 2017</li>
+          <li>Nghị định số 101/2024/NĐ-CP (sửa đổi bởi NĐ 226/2025/NĐ-CP) — Điều 26; Nghị định số 102/2024/NĐ-CP — Điều 67–69; Nghị định số 103/2024/NĐ-CP; Nghị định số 123/2024/NĐ-CP; Nghị định số 151/2025/NĐ-CP</li>
+          <li>Quyết định số 55/2026/QĐ-UBND ngày 05/6/2026 (hạn mức giao, công nhận đất); Kết luận số 383-KL/TU ngày 02/6/2026; Công văn số 7638/UBND-CNN&amp;XD ngày 24/6/2026</li>
+          <li>Quyết định số 671/QĐ-UBND ngày 02/4/2024; Quyết định số 43/QĐ-UBND ngày 12/01/2022 của UBND tỉnh Thái Nguyên</li>
+          <li>Thông tư số 08/2024/TT-BTNMT (mã loại đất)</li>
+        </ul>
+      </div>
+
+      <div class="help-section">
+        <h2>7. Lưu ý</h2>
+        <p>Phiên bản chạy trên GitHub Pages, không có máy chủ. Ý kiến ghi nhận lưu cục bộ trong trình duyệt của từng máy; cần xuất JSON/Excel để gộp về cơ quan tổ chức lập. Hệ thống phục vụ công khai, lấy ý kiến; không thay thế hồ sơ phương án được phê duyệt.</p>
+      </div>
+
+      <div class="help-cta">
+        <span>Góp ý về số liệu, ranh giới thửa đất?</span>
+        <button class="btn btn-primary" onclick="goToContact()">Liên hệ →</button>
+      </div>
+    </div>
+
+    <aside class="rightbar" id="rightbar">
+      <button class="bottom-sheet-close" onclick="closeRightbarMobile()">✕</button>
+      <div id="thua-detail">
+        <div class="thua-detail-empty">👆 Click vào một thửa trên bản đồ<br>để xem chi tiết</div>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<div class="mobile-backdrop" id="mobile-backdrop" onclick="closeMobilePanels()"></div>
+<button class="mobile-fab show" id="fab-filter" onclick="openMobileSidebar()" title="Bộ lọc">☰</button>
+
+<div class="edit-panel" id="edit-panel">
+  <div class="edit-panel-header">
+    <div class="title">💬 Ghi ý kiến <small id="edit-thua-id"></small></div>
+    <button class="close" onclick="closeEditPanel()">✕</button>
+  </div>
+  <div class="edit-panel-body">
+    <div class="form-row">
+      <div class="form-group">
+        <label>Ý kiến người sử dụng</label>
+        <select id="edit-y-kien">
+          <option value="">— Chưa có —</option>
+          <option>Đồng ý phương án</option>
+          <option>Không đồng ý</option>
+          <option>Đồng ý một phần</option>
+          <option>Không liên hệ được</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Đề xuất điều chỉnh phương án</label>
+        <select id="edit-de-xuat"></select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Xác nhận ranh thửa</label>
+      <select id="edit-ranh">
+        <option value="">— Chưa xác nhận —</option>
+        <option>Đúng ranh BĐĐC</option>
+        <option>Đúng ranh GCN đã cấp</option>
+        <option>Sai ranh – cần đo đạc lại</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Nội dung ý kiến</label>
+      <textarea id="edit-noi-dung" rows="3" style="resize:vertical" placeholder="Ý kiến người sử dụng, tổ dân phố, cán bộ địa chính..."></textarea>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>SĐT liên hệ</label>
+        <input type="text" id="edit-sdt" placeholder="VD: 0912 345 678">
+      </div>
+      <div class="form-group">
+        <label>📷 Ảnh, giấy tờ</label>
+        <input type="file" accept="image/*,application/pdf" multiple onchange="onPickImages(this,'anh')" style="font-size:11px">
+        <div id="preview-anh" class="img-preview-grid"></div>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Người ghi</label>
+        <input type="text" id="edit-nguoi" placeholder="Họ tên cán bộ">
+      </div>
+      <div class="form-group">
+        <label>Ngày</label>
+        <input type="date" id="edit-ngay">
+      </div>
+    </div>
+  </div>
+  <div class="edit-panel-footer">
+    <button class="btn" onclick="closeEditPanel()">Hủy</button>
+    <button class="btn btn-primary" onclick="saveEdit()">💾 Lưu</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.11.0/proj4.js"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script src="app.js"></script>
+<script src="slides.js"></script>
+</body>
+</html>
