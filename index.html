@@ -60,7 +60,7 @@
           <span>Thửa trên BĐĐC chính quy</span>
           <span class="count" id="count-dc">—</span>
         </label>
-        <label class="filter-row">
+        <label class="filter-row" style="display:none">
           <input type="checkbox" id="layer-ln" checked>
           <span class="swatch" style="background:rgba(255,23,68,.15);border:2.5px solid #FF1744"></span>
           <span>Thửa không có trên BĐĐC <small>(chưa có ranh)</small></span>
@@ -96,7 +96,7 @@
 
       <div class="filter-group">
         <div class="section-title">Kiểm tra</div>
-        <label class="filter-row">
+        <label class="filter-row" style="display:none">
           <input type="checkbox" id="only-b12">
           <span class="swatch" style="background:transparent;border:1.5px dashed #FF6D00"></span>
           <span>Chỉ thửa sai khác lớn QĐ – BĐĐC</span>
@@ -200,7 +200,7 @@
       <div class="dashboard-section">
         <h2>Theo quyết định thu hồi — loại đất ghi trong phụ lục (ha)</h2>
         <table class="simple" id="table-by-qd"><thead>
-          <tr><th rowspan="2">Mã</th><th rowspan="2">Loại đất</th><th class="num" colspan="2">QĐ 671/QĐ-UBND – KV1</th><th class="num" colspan="2">QĐ 43/QĐ-UBND – KV2</th><th class="num" colspan="2">Tổng</th><th class="num" rowspan="2">Cơ cấu</th></tr>
+          <tr><th rowspan="2">Mã</th><th rowspan="2">Loại đất</th><th class="num" colspan="2">QĐ 671/QĐ-UBND – LT Phúc Tân</th><th class="num" colspan="2">QĐ 43/QĐ-UBND – NT Bắc Sơn</th><th class="num" colspan="2">Tổng</th><th class="num" rowspan="2">Cơ cấu</th></tr>
           <tr><th class="num">Thửa</th><th class="num">DT</th><th class="num">Thửa</th><th class="num">DT</th><th class="num">Thửa</th><th class="num">DT</th></tr>
         </thead><tbody></tbody></table>
         <p class="dash-note">Giữ nguyên mã loại đất ghi trong phụ lục quyết định (gồm mã cũ trước TT 08/2024: BHK, DSH…).</p>
@@ -209,23 +209,23 @@
         <h2>Hiện trạng theo bản đồ địa chính (ha)</h2>
         <table class="simple" id="table-by-bd"><thead>
           <tr><th rowspan="2">Mã</th><th rowspan="2">Loại đất trên BĐĐC</th><th class="num" rowspan="2">Số thửa</th><th class="num" colspan="3">Diện tích theo BĐĐC</th><th class="num" rowspan="2">DT theo QĐ</th><th class="num" rowspan="2">Chênh lệch BĐĐC – QĐ</th></tr>
-          <tr><th class="num">KV1</th><th class="num">KV2</th><th class="num">Tổng</th></tr>
+          <tr><th class="num">LT Phúc Tân</th><th class="num">NT Bắc Sơn</th><th class="num">Tổng</th></tr>
         </thead><tbody></tbody></table>
-        <p class="dash-note">BĐĐC xã Vinh Sơn cũ chỉnh lý năm 2018, duyệt năm 2019 (tờ 1–3, 5–13, 15–24 khu vực 1; tờ 29, 30, 34–36 khu vực 2). Diện tích BĐĐC là diện tích cả thửa; một số thửa chỉ thu hồi một phần nên lớn hơn diện tích theo QĐ.</p>
+        <p class="dash-note">BĐĐC xã Vinh Sơn cũ chỉnh lý năm 2018, duyệt năm 2019 (tờ 1–3, 5–13, 15–24 khu vực Lâm trường Phúc Tân; tờ 29, 30, 34–36 khu vực Nông trường Bắc Sơn). Diện tích BĐĐC là diện tích cả thửa; một số thửa chỉ thu hồi một phần nên lớn hơn diện tích theo QĐ.</p>
       </div>
-      <div class="dashboard-section">
+      <div class="dashboard-section" style="display:none">
         <h2>Đối chiếu diện tích theo QĐ thu hồi với BĐĐC — tổng hợp</h2>
-        <table class="simple" id="table-cl-sum"><thead><tr><th>Kết quả đối chiếu</th><th class="num">KV1</th><th class="num">KV2</th><th class="num">Số thửa</th><th class="num">DT theo QĐ</th><th class="num">DT theo BĐĐC</th><th class="num">Chênh lệch</th><th>Nguyên nhân</th><th>Hướng xử lý</th></tr></thead><tbody></tbody></table>
+        <table class="simple" id="table-cl-sum"><thead><tr><th>Kết quả đối chiếu</th><th class="num">LT Phúc Tân</th><th class="num">NT Bắc Sơn</th><th class="num">Số thửa</th><th class="num">DT theo QĐ</th><th class="num">DT theo BĐĐC</th><th class="num">Chênh lệch</th><th>Nguyên nhân</th><th>Hướng xử lý</th></tr></thead><tbody></tbody></table>
         <p class="dash-note">Đơn vị diện tích: ha. Phương án lập theo diện tích phụ lục QĐ thu hồi; BĐĐC dùng để đối chiếu, bổ sung thông tin (tờ, thửa, người sử dụng, loại đất). Hướng xử lý là đề xuất của đơn vị tư vấn.</p>
       </div>
-      <div class="dashboard-section">
+      <div class="dashboard-section" style="display:none">
         <h2>Chi tiết thửa chênh lệch diện tích QĐ – BĐĐC</h2>
         <table class="simple" id="table-cl"><thead><tr><th>Thửa (tờ/thửa)</th><th>Khu vực</th><th>BĐĐC</th><th class="num">DT QĐ (m²)</th><th class="num">DT BĐĐC (m²)</th><th class="num">Chênh (m²)</th><th class="num">%</th><th>Loại QĐ / BĐĐC</th><th>Kết quả</th><th>Người SD trên BĐĐC</th></tr></thead><tbody></tbody></table>
         <p class="dash-note">Bấm vào dòng để mở thửa trên bản đồ, xem nguyên nhân và hướng xử lý.</p>
       </div>
       <div class="dashboard-section">
         <h2>Hình thức quản lý, sử dụng đất hiện nay (ha)</h2>
-        <table class="simple" id="table-htsd"><thead><tr><th>Hình thức</th><th class="num">KV1</th><th class="num">KV2</th><th class="num">Số thửa</th><th class="num">Tổng</th><th class="num">Cơ cấu</th><th>Hướng xử lý chính trong phương án</th></tr></thead><tbody></tbody></table>
+        <table class="simple" id="table-htsd"><thead><tr><th>Hình thức</th><th class="num">LT Phúc Tân</th><th class="num">NT Bắc Sơn</th><th class="num">Số thửa</th><th class="num">Tổng</th><th class="num">Cơ cấu</th><th>Hướng xử lý chính trong phương án</th></tr></thead><tbody></tbody></table>
       </div>
       <div class="dashboard-section">
         <h2>Theo loại đất thực tế (TT 08/2024) (ha)</h2>
@@ -237,18 +237,18 @@
       </div>
       <div class="dashboard-section">
         <h2>Phương án sử dụng đất theo mẫu biểu điều chỉnh, theo khu vực (ha)</h2>
-        <table class="simple" id="table-by-nhom"><thead><tr><th>Mục</th><th>Hướng xử lý</th><th class="num">Số thửa</th><th class="num">Tổng DT</th><th class="num">KV1</th><th class="num">KV2</th><th class="num">Cơ cấu</th></tr></thead><tbody></tbody></table>
+        <table class="simple" id="table-by-nhom"><thead><tr><th>Mục</th><th>Hướng xử lý</th><th class="num">Số thửa</th><th class="num">Tổng DT</th><th class="num">LT Phúc Tân</th><th class="num">NT Bắc Sơn</th><th class="num">Cơ cấu</th></tr></thead><tbody></tbody></table>
       </div>
       <div class="dashboard-section">
         <h2>Theo tờ bản đồ (ha)</h2>
         <table class="simple" id="table-by-to"><thead><tr><th>Khu vực</th><th>Tờ</th><th class="num">Số thửa</th><th class="num">DT</th></tr></thead><tbody></tbody></table>
       </div>
       <div class="dashboard-section">
-        <h2>Theo tổ dân phố (ha)</h2><p class="dash-note">KV1 theo tổ dân phố thường trú của người sử dụng; KV2 theo địa chỉ thửa đất.</p>
+        <h2>Theo tổ dân phố (ha)</h2><p class="dash-note">LT Phúc Tân theo tổ dân phố thường trú của người sử dụng; NT Bắc Sơn theo địa chỉ thửa đất.</p>
         <table class="simple" id="table-by-thon"><thead><tr><th>Tổ dân phố</th><th>Khu vực</th><th class="num">Số thửa</th><th class="num">DT</th></tr></thead><tbody></tbody></table>
       </div>
       <div class="dashboard-section">
-        <h2>Thửa vi phạm pháp luật về đất đai (KV2) — tự ý xây dựng trên đất nhận khoán từ 01/7/2014</h2>
+        <h2>Thửa vi phạm pháp luật về đất đai (NT Bắc Sơn) — tự ý xây dựng trên đất nhận khoán từ 01/7/2014</h2>
         <table class="simple" id="table-ln"><thead><tr><th>TT</th><th>Tờ/thửa</th><th>Người sử dụng</th><th class="num">DT (m²)</th><th>Loại đất</th><th>HĐ khoán</th><th>Nội dung vi phạm</th></tr></thead><tbody></tbody></table>
       </div>
       <p style="margin-top:16px;font-size:12px;color:var(--text-secondary);font-style:italic">
@@ -301,8 +301,8 @@
         <h2>1. Phạm vi</h2>
         <p>Hệ thống thể hiện <strong>689 thửa đất (181,36 ha)</strong> có nguồn gốc nông, lâm trường đã được UBND tỉnh thu hồi, bàn giao về địa phương quản lý, thuộc xã Vinh Sơn cũ (sau là phường Châu Sơn), nay thuộc <strong>phường Bá Xuyên</strong>, tỉnh Thái Nguyên:</p>
         <ul>
-          <li><strong>Khu vực 1</strong> — Quyết định số 671/QĐ-UBND ngày 02/4/2024: Công ty Lâm nghiệp Thái Nguyên (đất Lâm trường Phúc Tân) — 496 thửa, 149,80 ha;</li>
-          <li><strong>Khu vực 2</strong> — Quyết định số 43/QĐ-UBND ngày 12/01/2022: Công ty TNHH May Bắc Sơn (đất Nông trường Bắc Sơn) — 193 thửa, 31,57 ha.</li>
+          <li><strong>Khu vực Lâm trường Phúc Tân</strong> — Quyết định số 671/QĐ-UBND ngày 02/4/2024: Công ty Lâm nghiệp Thái Nguyên (đất Lâm trường Phúc Tân) — 496 thửa, 149,80 ha;</li>
+          <li><strong>Khu vực Nông trường Bắc Sơn</strong> — Quyết định số 43/QĐ-UBND ngày 12/01/2022: Công ty TNHH May Bắc Sơn (đất Nông trường Bắc Sơn) — 193 thửa, 31,57 ha.</li>
         </ul>
         <p>Không thuộc phạm vi: diện tích Công ty Lâm nghiệp Thái Nguyên giữ lại theo Biên bản ngày 25/12/2020 và 19 thửa của Biểu năm 2020 không đưa vào QĐ 671.</p>
       </div>
@@ -311,8 +311,7 @@
         <h2>2. Dữ liệu bản đồ</h2>
         <ul>
           <li><strong>Thửa trên bản đồ địa chính:</strong> ranh thửa lấy từ BĐĐC xã Vinh Sơn cũ (chỉnh lý 2018, duyệt 2019), khớp tờ/thửa với phụ lục quyết định thu hồi.</li>
-          <li><strong>Thửa chưa có ranh trên bản đồ:</strong> các thửa Khu vực 2 (tờ 29, 30, 34, 35, 36) đang bổ sung ranh thửa; vẫn tra cứu, thống kê đầy đủ ở tab <em>Tra cứu</em>, <em>Thống kê</em>.</li>
-          <li><strong style="color:#D50000">Thửa không có trên BĐĐC (2 thửa):</strong> tờ 3 thửa 55, 64 có trong phụ lục QĐ nhưng không có số liệu trên BĐĐC; cập nhật sau khi trích đo.</li>
+          <li><strong>Diện tích, thông tin thửa:</strong> theo Biểu tổng hợp các thửa đất (sheet TONG_HOP, bản 08/12/2026); diện tích theo quyết định thu hồi thống nhất với bản đồ địa chính.</li>
         </ul>
       </div>
 

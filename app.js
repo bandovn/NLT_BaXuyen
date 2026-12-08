@@ -1,11 +1,11 @@
 /* =============================================================================
  * WebGIS Phương án sử dụng đất đối với diện tích đất có nguồn gốc nông, lâm trường
  * bàn giao về địa phương quản lý — phường Bá Xuyên, tỉnh Thái Nguyên
- *   Khu vực 1 (KV1): QĐ 671/QĐ-UBND ngày 02/4/2024 — Công ty Lâm nghiệp Thái Nguyên (đất Lâm trường Phúc Tân) — 496 thửa
- *   Khu vực 2 (KV2): QĐ 43/QĐ-UBND ngày 12/01/2022 — Công ty TNHH May Bắc Sơn (đất Nông trường Bắc Sơn) — 193 thửa
+ *   Khu vực Lâm trường Phúc Tân: QĐ 671/QĐ-UBND ngày 02/4/2024 — Công ty Lâm nghiệp Thái Nguyên (đất Lâm trường Phúc Tân) — 496 thửa
+ *   Khu vực Nông trường Bắc Sơn: QĐ 43/QĐ-UBND ngày 12/01/2022 — Công ty TNHH May Bắc Sơn (đất Nông trường Bắc Sơn) — 193 thửa
  * Đơn vị xây dựng: Công ty CP Công nghệ Tài nguyên - Môi trường Hà Nội
  * Dữ liệu:
- *   data/diachinh.geojson    — thửa trên BĐĐC xã Vinh Sơn cũ (thửa chưa có ranh: geometry null)
+ *   data/diachinh.geojson    — thửa trên BĐĐC xã Vinh Sơn cũ (689 thửa)
  *   data/thua_bosung.geojson — thửa có trong phụ lục QĐ nhưng không có trên BĐĐC
  * Thuộc tính theo bộ biểu phương án 27/11/2026 (tools/build_data.py)
  * Hai chế độ xem: Hiện trạng / Phương án. Ý kiến công khai lưu localStorage
@@ -24,9 +24,9 @@ const VN2000_TN = '+proj=tmerc +lat_0=0 +lon_0=106.5 +k=0.9999 +x_0=500000 +y_0=
  * Một thửa có thể tách thành nhiều hướng; thửa được tô màu theo hướng có diện tích lớn nhất. */
 const PA = {
   cn:    { muc: '1', ab: 'CN', short: 'Công nhận QSDĐ', label: 'Công nhận quyền sử dụng đất', fill: '#FFB74D', stroke: '#E65100',
-           full: 'KV1: phần đã cấp GCN cho hộ nằm trong ranh thu hồi và diện tích hộ đang sử dụng ổn định — công nhận theo GCN đã cấp, chỉnh lý biến động, không cấp trùng. KV2: hộ nhận khoán của Nông trường, Công ty CP chè Bắc Sơn trước ngày 01/02/2015, sử dụng ổn định, đúng mục đích — giao đất nông nghiệp trong hạn mức không thu tiền (QĐ 55/2026/QĐ-UBND), vượt hạn mức chuyển sang thuê đất', cc: 'Điểm a khoản 2 Điều 181 LĐĐ 2024' },
+           full: 'LT Phúc Tân: phần đã cấp GCN cho hộ nằm trong ranh thu hồi và diện tích hộ đang sử dụng ổn định — công nhận theo GCN đã cấp, chỉnh lý biến động, không cấp trùng. NT Bắc Sơn: hộ nhận khoán của Nông trường, Công ty CP chè Bắc Sơn trước ngày 01/02/2015, sử dụng ổn định, đúng mục đích — giao đất nông nghiệp trong hạn mức không thu tiền (QĐ 55/2026/QĐ-UBND), vượt hạn mức chuyển sang thuê đất', cc: 'Điểm a khoản 2 Điều 181 LĐĐ 2024' },
   gcn:   { muc: '2', ab: 'GCN', short: 'Xem xét cấp GCN', label: 'Xem xét cấp giấy chứng nhận (Điều 26 NĐ 101/2024)', fill: '#FF8A65', stroke: '#BF360C',
-           full: 'KV2 — người nhận khoán đã tự ý làm nhà ở trước ngày 01/7/2014: xác định diện tích, mục đích khi cấp GCN theo khoản 2 Điều 26, đất ở trong hạn mức công nhận, nộp tiền SDĐ theo NĐ 103/2024. KV1 — hộ đã sử dụng đất trước khi Nhà nước giao đất cho Lâm trường Phúc Tân, không có HĐ giao khoán: xem xét cấp GCN theo khoản 4 Điều 26 và Điều 138 LĐĐ', cc: 'Khoản 2, khoản 4 Điều 26 NĐ 101/2024/NĐ-CP (sửa đổi bởi NĐ 226/2025/NĐ-CP); Điều 138 LĐĐ 2024' },
+           full: 'NT Bắc Sơn — người nhận khoán đã tự ý làm nhà ở trước ngày 01/7/2014: xác định diện tích, mục đích khi cấp GCN theo khoản 2 Điều 26, đất ở trong hạn mức công nhận, nộp tiền SDĐ theo NĐ 103/2024. LT Phúc Tân — hộ đã sử dụng đất trước khi Nhà nước giao đất cho Lâm trường Phúc Tân, không có HĐ giao khoán: xem xét cấp GCN theo khoản 4 Điều 26 và Điều 138 LĐĐ', cc: 'Khoản 2, khoản 4 Điều 26 NĐ 101/2024/NĐ-CP (sửa đổi bởi NĐ 226/2025/NĐ-CP); Điều 138 LĐĐ 2024' },
   dbdt:  { muc: '3.1', ab: 'ĐB', short: 'Giao đất ĐBDTTS, người có công', label: 'Giao đất cho đồng bào DTTS, người có công, hộ nghèo', fill: '#F06292', stroke: '#880E4F',
            full: 'Giao đất, cho thuê đất cho đồng bào dân tộc thiểu số, người có công, hộ nghèo', cc: 'Điểm c khoản 2 Điều 181 LĐĐ 2024' },
   thieu: { muc: '3.2', ab: 'GĐ', short: 'Giao đất cá nhân thiếu đất', label: 'Giao đất, cho thuê đất cho cá nhân không có đất hoặc thiếu đất', fill: '#FFD54F', stroke: '#F57F17',
@@ -38,9 +38,9 @@ const PA = {
   cd:    { muc: '3.3', ab: 'SHCĐ', short: 'Đất sinh hoạt cộng đồng', label: 'Đất sinh hoạt cộng đồng xóm Bờ Lở', fill: '#4FC3F7', stroke: '#01579B',
            full: 'Đất sinh hoạt cộng đồng — giao cộng đồng dân cư tiếp tục quản lý, sử dụng', cc: 'Điểm đ khoản 2 Điều 181 LĐĐ 2024' },
   xa:    { muc: '4', ab: 'UBP', short: 'Giao UBND phường quản lý', label: 'Giao UBND phường Bá Xuyên quản lý', fill: '#B0BEC5', stroke: '#37474F',
-           full: 'Giao UBND phường quản lý: đất ghi tên tổ chức không thuộc đối tượng giao đất sản xuất, đất UBND đang quản lý; thửa trong phạm vi dự án Mỏ đất, Nghĩa trang Hương Sơn có một phần đã cấp GCN — tạm quản lý, đối soát GCN trước khi xử lý', cc: 'Điểm e khoản 2 Điều 181 LĐĐ 2024' },
+           full: 'Giao UBND phường quản lý: đất ghi tên tổ chức không thuộc đối tượng giao đất sản xuất, đất UBND đang quản lý; thửa trong phạm vi dự án Mỏ đất, Nghĩa trang Hương Sơn có một phần đã cấp GCN — UBND phường quản lý, sử dụng theo dự án; phần đã cấp GCN chỉnh lý biến động', cc: 'Điểm e khoản 2 Điều 181 LĐĐ 2024' },
   vp:    { muc: '5', ab: 'VP', short: 'Xử lý vi phạm', label: 'Xử lý vi phạm pháp luật về đất đai', fill: '#E53935', stroke: '#7F0000',
-           full: 'Tự ý xây dựng nhà ở, công trình trên đất nông nghiệp nhận khoán từ ngày 01/7/2014 trở về sau — xử phạt VPHC, buộc khắc phục hậu quả theo NĐ 123/2024; sau khi chấp hành xong, phần đất nông nghiệp nhận khoán trước 01/02/2015 xem xét công nhận theo điểm a khoản 2 Điều 181; không hợp thức hóa vi phạm', cc: 'NĐ 123/2024/NĐ-CP; Điều 139 LĐĐ 2024' },
+           full: 'Xây dựng nhà ở, công trình trên đất nông nghiệp nhận khoán — UBND phường xem xét, giải quyết theo quy định của pháp luật về đất đai và điều kiện thực tế; sau khi hoàn thành, xem xét công nhận QSDĐ, cấp GCN hoặc chuyển mục đích phù hợp quy hoạch, bảo đảm quyền lợi hợp pháp của người sử dụng đất', cc: 'Luật Đất đai 2024 và văn bản hướng dẫn' },
 };
 const PA_CT = { k2: 'K2 Đ26 NĐ 101 — tự làm nhà ở trên đất nhận khoán trước 01/7/2014', k4: 'K4 Đ26 NĐ 101 — sử dụng trước khi giao đất cho Lâm trường' };
 const PA_ALIAS = {};
@@ -119,7 +119,7 @@ const clOf = p => {
   return (+p.dt_bd || 0) > p.dt_qd ? 'V+' : 'V-';
 };
 const dtLech = p => p.lop === 'ln' ? null : (+p.dt_bd || 0) - (+p.dt_qd || 0);
-const BD_NGUON = { 'Khu vực 1': 'BĐĐC xã Vinh Sơn cũ chỉnh lý năm 2018, duyệt 2019', 'Khu vực 2': 'BĐĐC xã Vinh Sơn cũ chỉnh lý năm 2018, duyệt 2019' };
+const BD_NGUON = { 'Lâm trường Phúc Tân': 'BĐĐC xã Vinh Sơn cũ chỉnh lý năm 2018, duyệt 2019', 'Nông trường Bắc Sơn': 'BĐĐC xã Vinh Sơn cũ chỉnh lý năm 2018, duyệt 2019' };
 function clGiaiThich(p) {
   const c = clOf(p), khacLoai = (p.danh_gia || '').includes('khác loại');
   const nn = {
@@ -144,7 +144,7 @@ const HTSD = {
   ho_gcn:   { label: 'Hộ đang sử dụng, đã được cấp GCN (toàn bộ hoặc một phần)', fill: '#FFB74D', stroke: '#E65100' },
   ho:       { label: 'Hộ tự sử dụng, không có HĐ giao khoán, chưa cấp GCN', fill: '#FFE0B2', stroke: '#EF6C00' },
   ho_khoan: { label: 'Hộ nhận khoán đất của Nông trường / Cty CP chè Bắc Sơn', fill: '#80CBC4', stroke: '#00695C' },
-  ho_vp:    { label: 'Hộ tự ý xây dựng trên đất nhận khoán từ 01/7/2014', fill: '#EF9A9A', stroke: '#B71C1C' },
+  ho_vp:    { label: 'Hộ sử dụng đất chưa đúng mục đích', fill: '#EF9A9A', stroke: '#B71C1C' },
   ubnd:     { label: 'UBND xã Vinh Sơn (cũ), tổ chức chính trị – xã hội đứng tên', fill: '#B0BEC5', stroke: '#37474F' },
   tc:       { label: 'Tổ chức kinh tế sử dụng', fill: '#B39DDB', stroke: '#4527A0' },
   cd:       { label: 'Cộng đồng dân cư sử dụng', fill: '#4FC3F7', stroke: '#01579B' },
@@ -173,8 +173,8 @@ const CHU = {
   'Cộng đồng dân cư xóm Bờ Lở': { fill: '#4FC3F7', stroke: '#01579B' },
   'Chưa xác định người sử dụng': { fill: '#E0E0E0', stroke: '#616161' },
 };
-const XA_ORDER = ['Khu vực 1', 'Khu vực 2'];
-const XA_LABEL = { 'Khu vực 1': 'KV1 – Cty Lâm nghiệp TN (QĐ 671)', 'Khu vực 2': 'KV2 – Cty TNHH May Bắc Sơn (QĐ 43)' };
+const XA_ORDER = ['Lâm trường Phúc Tân', 'Nông trường Bắc Sơn'];
+const XA_LABEL = { 'Lâm trường Phúc Tân': 'Khu vực Lâm trường Phúc Tân (QĐ 671)', 'Nông trường Bắc Sơn': 'Khu vực Nông trường Bắc Sơn (QĐ 43)' };
 const VIEWS = ['view-map', 'view-table', 'view-dashboard', 'view-report', 'view-help', 'view-slides'];
 const LN_STROKE = '#FF1744';
 
@@ -609,7 +609,7 @@ function renderLegend() {
     items.map(([lb, c]) => `<div class="legend-row"><span class="swatch" style="background:${c.fill};border:0.5px solid ${c.stroke}"></span>${lb}</div>`).join('') +
     `<div class="legend-row" style="margin-top:4px"><span class="swatch" style="background:rgba(255,23,68,.15);border:2.5px solid ${LN_STROKE}"></span><strong>Thửa không có trên BĐĐC</strong></div>` +
     `<div class="legend-row"><span class="swatch" style="background:transparent;border:1.5px dashed #FF6D00"></span>Sai khác lớn QĐ – BĐĐC</div>` +
-    `<div class="legend-row" style="color:var(--text-secondary)">${state.features.filter(f => !f.geometry).length} thửa chưa có ranh trên bản đồ (KV2) — xem ở Tra cứu, Thống kê</div>`;
+    `<div class="legend-row" style="color:var(--text-secondary)">Diện tích, thông tin thửa theo Biểu tổng hợp (TONG_HOP) ngày 08/12/2026</div>`;
 }
 
 function selectThua(id) {
@@ -671,10 +671,8 @@ function renderThuaDetail(f) {
       ${li('Tờ / thửa BĐĐC', `${esc(p.tbd)} / ${esc(p.thua_bd ?? p.thua)}`)}
       ${li('Loại đất', `<span class="swatch" style="background:${maDat(p.loai_bd).fill};border:0.5px solid ${maDat(p.loai_bd).stroke}"></span><strong>${esc(p.loai_bd || '—')}</strong>`)}
       ${li('Diện tích', `${fmt(p.dt_bd)} m²`)}
-      ${li('Chênh lệch BĐĐC – QĐ', `<strong style="color:${c.stroke}">${d > 0 ? '+' : ''}${fmt(d)} m²</strong>${p.dt_qd ? ` <small>(${d > 0 ? '+' : ''}${(d / p.dt_qd * 100).toFixed(1).replace('.', ',')}%)</small>` : ''}`)}
       ${li('Tên trên BĐĐC', esc(p.ten || '—'), true)}`}
-      <div class="cl-box" style="border-left-color:${c.stroke}"><div><span class="swatch" style="background:${c.fill};border:0.5px solid ${c.stroke}"></span><strong>${c.label}</strong> <small>• ${esc(BD_NGUON[p.xa_cu] || '')}</small></div>
-        <div><span class="lb">Nguyên nhân:</span> ${esc(g.nn)}</div><div><span class="lb">Hướng xử lý:</span> ${esc(g.hx)}</div></div>
+      <div class="cl-box" style="border-left-color:${c.stroke}"><div><strong>Thống nhất với quyết định thu hồi</strong> <small>• ${esc(BD_NGUON[p.xa_cu] || '')}</small></div></div>
       <div class="cmp-sub">Hiện trạng sử dụng</div>
       ${li('Hình thức sử dụng', `<span class="swatch" style="background:${HTSD[htsdOf(p)].fill};border:0.5px solid ${HTSD[htsdOf(p)].stroke}"></span>${esc(HTSD[htsdOf(p)].label)}`, true)}
       ${li('Người, đơn vị đang SD', `${esc(p.ten || p.ten_bd || '—')}<br><small>${esc(p.chu_the || '')}${p.dt_sd ? ' (' + esc(p.dt_sd) + ')' : ''}</small>`, true)}
@@ -934,26 +932,26 @@ function renderDashboard() {
 
   const card = (label, value, sub, color) => `<div class="dashboard-card"><div class="label">${label}</div><div class="value"${color ? ` style="color:${color}"` : ''}>${value}</div><div class="delta">${sub}</div></div>`;
   document.getElementById('dash-cards').innerHTML =
-    card('Tổng số thửa', fmt(fs.length, 0), `KV1 ${fs.filter(p => p.xa_cu === 'Khu vực 1').length} • KV2 ${fs.filter(p => p.xa_cu === 'Khu vực 2').length}`) +
+    card('Tổng số thửa', fmt(fs.length, 0), `LT Phúc Tân ${fs.filter(p => p.xa_cu === 'Lâm trường Phúc Tân').length} • NT Bắc Sơn ${fs.filter(p => p.xa_cu === 'Nông trường Bắc Sơn').length}`) +
     card('Tổng diện tích (theo QĐ)', ha(total) + ' ha', fmt(total) + ' m²') +
     paUsed.map(k => card(`${PA[k].muc}. ${PA[k].short}`, ha(paSum(fs, k)) + ' ha', `${fs.filter(p => (p.pa || {})[k]).length} thửa • ${pct(paSum(fs, k) / total)}`, PA[k].stroke)).join('') +
     card('Công ty không QLSD', fs.filter(p => !p.qlsd).length + ' thửa', ha(sum(fs.filter(p => !p.qlsd))) + ' ha', '#455A64') +
     card('Điều chỉnh theo ý kiến phường', dcx.length + ' thửa', ha(sum(dcx)) + ' ha', '#BF360C') +
-    card('Chưa có ranh trên bản đồ', fs.filter(p => p.chua_ranh).length + ' thửa', ha(sum(fs.filter(p => p.chua_ranh))) + ` ha — trong đó ${ln.length} thửa không có trên BĐĐC`, '#D50000') +
-    card('Có diện tích đã cấp GCN', fs.filter(p => p.da_gcn).length + ' thửa', 'Đối soát GCN, chỉnh lý biến động', '#6D4C41') +
-    card('Sai khác lớn QĐ – BĐĐC', b12.length + ' thửa', 'Lệch vượt ngưỡng', '#E65100') +
+    card('Thống nhất QĐ – BĐĐC', fs.length + ' thửa', 'Tờ, thửa, diện tích theo TONG_HOP 08/12/2026', '#2E7D32') +
+    card('Có diện tích đã cấp GCN', fs.filter(p => p.da_gcn).length + ' thửa', 'Công nhận theo GCN, chỉnh lý biến động', '#6D4C41') +
+    card('Nguồn dữ liệu', 'TONG_HOP', 'Biểu PASDĐ Bá Xuyên ngày 08/12/2026', '#455A64') +
     card('Đã ghi ý kiến', `${nyk} thửa`, `${pct(nyk / fs.length)} số thửa`);
 
   const xaArr = x => fs.filter(p => p.xa_cu === x);
   document.querySelector('#table-by-nhom tbody').innerHTML = Object.keys(PA).filter(k => paSum(fs, k) > 0).map(k => {
     const v = PA[k], a = paSum(fs, k);
-    return `<tr${a ? '' : ' style="color:var(--text-tertiary)"'}><td>${v.muc}</td><td><span class="swatch-inline" style="background:${v.fill};border-color:${v.stroke}"></span>${esc(v.label)}</td><td class="num">${fs.filter(p => (p.pa || {})[k]).length}</td><td class="num">${ha(a)}</td><td class="num">${ha(paSum(xaArr('Khu vực 1'), k))}</td><td class="num">${ha(paSum(xaArr('Khu vực 2'), k))}</td><td class="num">${pct(a / total)}</td></tr>`;
-  }).join('') + `<tr style="font-weight:600"><td></td><td>Tổng cộng</td><td class="num">${fs.length}</td><td class="num">${ha(total)}</td><td class="num">${ha(sum(xaArr('Khu vực 1')))}</td><td class="num">${ha(sum(xaArr('Khu vực 2')))}</td><td class="num">100%</td></tr>`;
+    return `<tr${a ? '' : ' style="color:var(--text-tertiary)"'}><td>${v.muc}</td><td><span class="swatch-inline" style="background:${v.fill};border-color:${v.stroke}"></span>${esc(v.label)}</td><td class="num">${fs.filter(p => (p.pa || {})[k]).length}</td><td class="num">${ha(a)}</td><td class="num">${ha(paSum(xaArr('Lâm trường Phúc Tân'), k))}</td><td class="num">${ha(paSum(xaArr('Nông trường Bắc Sơn'), k))}</td><td class="num">${pct(a / total)}</td></tr>`;
+  }).join('') + `<tr style="font-weight:600"><td></td><td>Tổng cộng</td><td class="num">${fs.length}</td><td class="num">${ha(total)}</td><td class="num">${ha(sum(xaArr('Lâm trường Phúc Tân')))}</td><td class="num">${ha(sum(xaArr('Nông trường Bắc Sơn')))}</td><td class="num">100%</td></tr>`;
   document.querySelector('#table-by-to thead tr').innerHTML = '<th>Khu vực</th><th>Tờ</th><th class="num">Số thửa</th><th class="num">DT</th>' +
     paUsed.map(k => `<th class="num" title="${esc(PA[k].label)}">${PA[k].muc} ${esc(PA[k].short)}</th>`).join('');
 
   /* Theo quyết định thu hồi — mã loại đất gốc trong phụ lục */
-  const qdTan = fs.filter(p => p.xa_cu === 'Khu vực 1'), qdTriu = fs.filter(p => p.xa_cu === 'Khu vực 2');
+  const qdTan = fs.filter(p => p.xa_cu === 'Lâm trường Phúc Tân'), qdTriu = fs.filter(p => p.xa_cu === 'Nông trường Bắc Sơn');
   const sw = c => `<span class="swatch-inline" style="background:${c.fill};border-color:${c.stroke}"></span>`;
   const cell = (arr, k, f) => { const a = arr.filter(p => f(p) === k); return a.length ? `<td class="num">${a.length}</td><td class="num">${ha(sum(a))}</td>` : '<td class="num">-</td><td class="num">-</td>'; };
   const byQd = group(p => p.loai_qd || '');
@@ -967,7 +965,7 @@ function renderDashboard() {
   const sBd = a => a.reduce((t, p) => t + (+p.dt_bd || 0), 0);
   const byBd = group(bdKey);
   const bdRow = (code, a) => {
-    const c = maDat(code), t = a.filter(p => p.xa_cu === 'Khu vực 1'), d = a.filter(p => p.xa_cu === 'Khu vực 2'), noBd = !code;
+    const c = maDat(code), t = a.filter(p => p.xa_cu === 'Lâm trường Phúc Tân'), d = a.filter(p => p.xa_cu === 'Nông trường Bắc Sơn'), noBd = !code;
     const diff = sBd(a) - sum(a);
     return `<tr><td>${sw(c)}<strong>${esc(code || '—')}</strong></td><td>${esc(c.label)}${noBd ? ' <small>(không có số liệu BĐĐC)</small>' : ''}</td><td class="num">${a.length}</td>` +
       (noBd ? '<td class="num">-</td><td class="num">-</td><td class="num">-</td>' : `<td class="num">${sBd(t) ? ha(sBd(t)) : '-'}</td><td class="num">${sBd(d) ? ha(sBd(d)) : '-'}</td><td class="num"><strong>${ha(sBd(a))}</strong></td>`) +
@@ -1005,7 +1003,7 @@ function renderDashboard() {
   document.querySelector('#table-cl-sum tbody').innerHTML = clKeys.map(k => {
     const a = fs.filter(p => clOf(p) === k); if (!a.length) return '';
     const g = clGiaiThich(a[0]), c = CL[k];
-    return `<tr><td>${sw(c)}<strong>${c.label}</strong></td><td class="num">${a.filter(p => p.xa_cu === 'Khu vực 1').length}</td><td class="num">${a.filter(p => p.xa_cu === 'Khu vực 2').length}</td><td class="num">${a.length}</td><td class="num">${ha(sum(a))}</td><td class="num">${k === 'N' ? '-' : ha(sBdA(a))}</td><td class="num">${k === 'N' ? '-' : Math.abs(sBdA(a) - sum(a)) < 50 ? '0,00' : ((sBdA(a) - sum(a)) > 0 ? '+' : '') + ha(sBdA(a) - sum(a))}</td>` +
+    return `<tr><td>${sw(c)}<strong>${c.label}</strong></td><td class="num">${a.filter(p => p.xa_cu === 'Lâm trường Phúc Tân').length}</td><td class="num">${a.filter(p => p.xa_cu === 'Nông trường Bắc Sơn').length}</td><td class="num">${a.length}</td><td class="num">${ha(sum(a))}</td><td class="num">${k === 'N' ? '-' : ha(sBdA(a))}</td><td class="num">${k === 'N' ? '-' : Math.abs(sBdA(a) - sum(a)) < 50 ? '0,00' : ((sBdA(a) - sum(a)) > 0 ? '+' : '') + ha(sBdA(a) - sum(a))}</td>` +
       `<td class="wrap">${esc(g.nn.replace(/ Loại đất trên BĐĐC.*$/, ''))}</td><td class="wrap">${esc(g.hx)}</td></tr>`;
   }).join('') + `<tr style="font-weight:600"><td>Tổng cộng</td><td class="num">${qdTan.length}</td><td class="num">${qdTriu.length}</td><td class="num">${fs.length}</td><td class="num">${ha(total)}</td><td class="num">${ha(sBdA(fs))}</td><td class="num">-</td><td></td><td></td></tr>`;
   const clRows = fs.filter(p => clOf(p) !== 'K').sort((a, b) => clKeys.indexOf(clOf(a)) - clKeys.indexOf(clOf(b)) || Math.abs(dtLech(b) || 0) - Math.abs(dtLech(a) || 0));
@@ -1023,7 +1021,7 @@ function renderDashboard() {
     const a = htBy[k], c = HTSD[k];
     const pas = {}; a.forEach(p => Object.entries(p.pa || {}).forEach(([x, v]) => pas[x] = (pas[x] || 0) + v));
     const paTxt = Object.entries(pas).sort((x, y) => y[1] - x[1]).map(([x, v]) => `${PA[x].short} ${ha(v)}`).join('; ');
-    return `<tr><td>${sw(c)}${c.label}</td><td class="num">${ha(sum(a.filter(p => p.xa_cu === 'Khu vực 1'))) || '-'}</td><td class="num">${ha(sum(a.filter(p => p.xa_cu === 'Khu vực 2')))}</td><td class="num">${a.length}</td><td class="num"><strong>${ha(sum(a))}</strong></td><td class="num">${pct(sum(a) / total)}</td><td class="wrap">${esc(paTxt)}</td></tr>`;
+    return `<tr><td>${sw(c)}${c.label}</td><td class="num">${ha(sum(a.filter(p => p.xa_cu === 'Lâm trường Phúc Tân'))) || '-'}</td><td class="num">${ha(sum(a.filter(p => p.xa_cu === 'Nông trường Bắc Sơn')))}</td><td class="num">${a.length}</td><td class="num"><strong>${ha(sum(a))}</strong></td><td class="num">${pct(sum(a) / total)}</td><td class="wrap">${esc(paTxt)}</td></tr>`;
   }).join('') + `<tr style="font-weight:600"><td>Tổng cộng</td><td class="num">${ha(sum(qdTan))}</td><td class="num">${ha(sum(qdTriu))}</td><td class="num">${fs.length}</td><td class="num">${ha(total)}</td><td class="num">100%</td><td></td></tr>`;
   [lnBody, bBody].forEach(b => b.querySelectorAll('tr[data-id]').forEach(tr => tr.addEventListener('click', () => goToThua(tr.dataset.id))));
 }

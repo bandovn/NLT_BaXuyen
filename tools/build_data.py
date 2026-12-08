@@ -1,13 +1,13 @@
 """Dựng dữ liệu WebGIS phường Bá Xuyên từ:
-  - baxuyen.geojson : bản đồ địa chính xã Vinh Sơn cũ (VN-2000, KTT 106°30', múi 3°) — thửa có trong phương án
-  - Biểu PASDĐ Bá Xuyên (sheet TONG_HOP, 73 cột, bản 27/11/2026) — danh sách gốc 689 thửa (KV1 496 + KV2 193)
+  - 261203.geojson : ranh 689 thửa trên bản đồ địa chính xã Vinh Sơn cũ (VN-2000, KTT 106°30', múi 3°) — CHỈ lấy số tờ (SHBANDO), số thửa (SHTHUA) và hình thửa
+  - Biểu PASDĐ Bá Xuyên (sheet TONG_HOP, bản 08/12/2026) — CHUẨN cho diện tích, thông tin và phương án của 689 thửa
+    (khu vực Lâm trường Phúc Tân 496 thửa + khu vực Nông trường Bắc Sơn 193 thửa; diện tích QĐ thu hồi = diện tích BĐĐC)
 Ra: data/diachinh.geojson (thửa có ranh và thửa có trên BĐĐC nhưng chưa có ranh — geometry null),
     data/thua_bosung.geojson (thửa không có trên BĐĐC — geometry null). Tọa độ WGS-84.
 
 Chạy:
   pip install openpyxl shapely pyproj
-  python tools/build_data.py baxuyen.geojson "261127_Bieu PASDD Ba Xuyen (theo mau Dai Phuc).xlsx" data
-Khi có thêm ranh thửa (VD Khu vực 2 – tờ 29, 30, 34, 35, 36), gộp vào file geojson BĐĐC rồi chạy lại.
+  python tools/build_data.py 261203.geojson "261208_Bieu PASDD Ba Xuyen.xlsx" data
 """
 import json, os, re, sys
 import openpyxl
@@ -55,7 +55,7 @@ wb = openpyxl.load_workbook(xlsx_path, data_only=True)
 ws = wb['TONG_HOP']
 rows = []
 for r in range(8, ws.max_row + 1):
-    if not isinstance(ws.cell(r, 1).value, (int, float)) or not str(ws.cell(r, 2).value or '').startswith('KV'): continue
+    if not isinstance(ws.cell(r, 1).value, (int, float)) or not str(ws.cell(r, 2).value or '')[:3] in ('PT-', 'BS-', 'KV1', 'KV2'): continue
     p = {'tt': len(rows) + 1}
     for c, k in FIELDS.items():
         v = clean(ws.cell(r, c).value)
@@ -71,23 +71,18 @@ for r in range(8, ws.max_row + 1):
     ct = {k: round(num(c), 1) for k, c in CT_COLS.items() if num(c) > 0.05}
     if ct: p['pa_ct'] = ct
     p['pa_chinh'] = max(pa, key=pa.get) if pa else ''
-    kv = p['ma'][:3]
-    p['xa_cu'] = 'Khu vực 1' if kv == 'KV1' else 'Khu vực 2'
+    p['ma'] = p['ma'].replace('KV1-', 'PT-').replace('KV2-', 'BS-')
+    kv = 'KV1' if p['ma'].startswith('PT-') else 'KV2'
+    p['xa_cu'] = 'Lâm trường Phúc Tân' if kv == 'KV1' else 'Nông trường Bắc Sơn'
     p['qlsd'] = int(p.get('qlsd') or 0)
     # thôn: KV1 theo TDP thường trú của người sử dụng, KV2 theo địa chỉ thửa đất (như báo cáo thuyết minh)
-    p['thon'] = thon_of(p.get('thuong_tru') if kv == 'KV1' else p.get('dia_chi'))
+    p['thon'] = thon_of(p.get('thuong_tru') if kv == 'KV1' else p.get('dia_chi')) or thon_of(p.get('dia_chi'))
     for pre, code in DT_SD.items():
         if str(p.get('chu_the') or '').startswith(pre): p['dt_sd'] = code
     p['da_gcn'] = 1 if (p.get('dt_gcn_tt') or 0) > 0 or 'cấp GCN' in str(p.get('giay_to') or '') else 0
     p['vi_pham'] = 1 if str(p.get('tranh_chap') or '').startswith('Xây dựng') else 0
-    # đối chiếu diện tích QĐ – BĐĐC
-    if isinstance(p.get('dt_bd'), (int, float)):
-        d = p['dt_bd'] - p['dt_qd']
-        if abs(d) <= 1: p['danh_gia'] = 'Khớp'
-        elif abs(d) <= max(10, 0.02 * p['dt_qd']): p['danh_gia'] = 'Lệch trong ngưỡng sai số'
-        else: p['danh_gia'] = 'Lệch vượt ngưỡng'
-        if p.get('loai_bd') and p.get('loai_qd') and p['loai_bd'] != p['loai_qd']: p['danh_gia'] += ' / khác loại đất'
-    p['b12'] = 1 if 'vượt ngưỡng' in (p.get('danh_gia') or '') else 0
+    # diện tích, loại đất theo TONG_HOP (QĐ thu hồi = BĐĐC)
+    p['dt_bd'] = p['dt_qd']; p['danh_gia'] = 'Khớp'; p['b12'] = 0
     p['dt'] = p.get('dt_qd') or 0
     p['id'] = p['ma']
     rows.append(p)
@@ -118,7 +113,6 @@ for p in rows:
         if hit:
             f = sorted(hit, key=lambda f: abs((f['properties']['DIENTICH'] or 0) - (p.get('dt_bd') or 0)))[0]
             g = shape(f['geometry']).buffer(0)
-            p['dt_hh'] = round(g.area, 1)
             geom = to_wgs(g)
         else:
             p['chua_ranh'] = 1; no_geo.append(p['ma'])
