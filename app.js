@@ -231,7 +231,7 @@ function saveEdits() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.ed
 
 async function fetchJson(name) {
   for (const u of ['data/' + name, name]) {
-    try { const r = await fetch(u); if (r.ok) return await r.json(); } catch (e) { /* thử tiếp */ }
+    try { const r = await fetch(u + '?v=261208b'); if (r.ok) return await r.json(); } catch (e) { /* thử tiếp */ }
   }
   return null;
 }
