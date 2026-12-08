@@ -57,7 +57,7 @@
         <label class="filter-row">
           <input type="checkbox" id="layer-dc" checked>
           <span class="swatch" style="background:#fff;border:1px solid #333"></span>
-          <span>Thửa trên BĐĐC chính quy</span>
+          <span>Thửa đất (689 thửa)</span>
           <span class="count" id="count-dc">—</span>
         </label>
         <label class="filter-row" style="display:none">
@@ -165,8 +165,6 @@
         <select id="table-nhom"><option value="">Tất cả hướng xử lý</option></select>
         <select id="table-lop">
           <option value="">Tất cả thửa</option>
-          <option value="ln">Thửa không có trên BĐĐC</option>
-          <option value="b12">Thửa sai khác lớn QĐ – BĐĐC</option>
           <option value="yk">Thửa đã ghi ý kiến</option>
         </select>
         <button class="btn" onclick="exportFilteredCsv()">⬇ Xuất CSV</button>
@@ -205,7 +203,7 @@
         </thead><tbody></tbody></table>
         <p class="dash-note">Giữ nguyên mã loại đất ghi trong phụ lục quyết định (gồm mã cũ trước TT 08/2024: BHK, DSH…).</p>
       </div>
-      <div class="dashboard-section">
+      <div class="dashboard-section" style="display:none">
         <h2>Hiện trạng theo bản đồ địa chính (ha)</h2>
         <table class="simple" id="table-by-bd"><thead>
           <tr><th rowspan="2">Mã</th><th rowspan="2">Loại đất trên BĐĐC</th><th class="num" rowspan="2">Số thửa</th><th class="num" colspan="3">Diện tích theo BĐĐC</th><th class="num" rowspan="2">DT theo QĐ</th><th class="num" rowspan="2">Chênh lệch BĐĐC – QĐ</th></tr>

@@ -100,7 +100,7 @@ const maDat = c => c ? (MA_DAT[c] || { label: c, fill: '#E0E0E0', stroke: '#6161
 
 /* Chế độ xem: Hiện trạng / Phương án, mỗi chế độ có các kiểu tô màu */
 const MODES = {
-  ht: { qd: 'Theo QĐ thu hồi', cl: 'Chênh lệch QĐ – BĐĐC', bd: 'Theo BĐĐC', hinhthuc: 'Hình thức sử dụng', chu: 'Chủ thể', loai: 'Loại đất thực tế', khoan: 'HĐ giao khoán' },
+  ht: { qd: 'Theo QĐ thu hồi', bd: 'Theo BĐĐC', hinhthuc: 'Hình thức sử dụng', chu: 'Chủ thể', loai: 'Loại đất thực tế', khoan: 'HĐ giao khoán' },
   pa: { pa: 'Hướng xử lý', dc: 'Điều chỉnh của phường' },
 };
 /* Đối chiếu diện tích theo QĐ thu hồi với BĐĐC */
@@ -607,8 +607,6 @@ function renderLegend() {
   }
   el.innerHTML = `<div style="font-weight:500;margin-bottom:4px">${title}</div>` +
     items.map(([lb, c]) => `<div class="legend-row"><span class="swatch" style="background:${c.fill};border:0.5px solid ${c.stroke}"></span>${lb}</div>`).join('') +
-    `<div class="legend-row" style="margin-top:4px"><span class="swatch" style="background:rgba(255,23,68,.15);border:2.5px solid ${LN_STROKE}"></span><strong>Thửa không có trên BĐĐC</strong></div>` +
-    `<div class="legend-row"><span class="swatch" style="background:transparent;border:1.5px dashed #FF6D00"></span>Sai khác lớn QĐ – BĐĐC</div>` +
     `<div class="legend-row" style="color:var(--text-secondary)">Diện tích, thông tin thửa theo Biểu tổng hợp (TONG_HOP) ngày 08/12/2026</div>`;
 }
 
